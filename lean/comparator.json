@@ -1,6 +1,27 @@
 {
   "challenge_module": "Challenge",
   "solution_module": "Solution",
-  "theorem_names": ["E32.negativityMonogamy"],
+  "theorem_names": [
+    "E32.negativityMonogamy",
+    "E32.MainMore.constantEquality",
+    "E32.MainMore.maxEntangledEquality",
+    "E32.MainMore.constantSharp",
+    "E32.MainMore.exponentFamily",
+    "E32.MainMore.exponentSharp",
+    "E32.MainMore.exponentAboveTwo",
+    "E32.MainMore.linearRelation",
+    "E32.MainMore.equalityCases",
+    "E32.MainMore.mixedMonogamy",
+    "E32.MainMore.residualTangle",
+    "E32.MainMore.threeTangle",
+    "E32.MainMore.areaLawResidual",
+    "E32.MainMore.rowDominanceSharp",
+    "E32.MainMore.rowDominance",
+    "E32.MainMore.rowMatrixCopositive",
+    "E32.MainMore.sharpenedCopositivity",
+    "E32.MainMore.witnessForm",
+    "E32.MainMore.schmidtWitnessIdentity",
+    "E32.MainMore.strictMonogamy"
+  ],
   "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
 }

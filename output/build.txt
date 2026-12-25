@@ -1,0 +1,55 @@
+# Strict build of this repository's Lean sources (version 2) with Lean 4.37.1 against Mathlib
+# v4.37.1 (commit 58f6e1ab), 25 December 2026, from the clean-room run recorded in replay.txt.
+# Each module was compiled on its own by plain `lean -j1 -DautoImplicit=false
+# -DwarningAsError=true`, after the modules it imports (up to three at a time), with the modules
+# compiled before it importable. Challenge.lean, which states the 20 compared theorems with
+# `sorry` on purpose, was compiled without -DwarningAsError. These are the flags of lean/build.sh;
+# the run went through the campaign's clean-room script, not through build.sh itself. The modules
+# are listed in the dependency order of build.sh, in the format of its output. Every message Lean
+# printed is shown: the 20 warnings of Challenge.lean; the other 24 modules printed nothing.
+# Times are wall-clock seconds, including waits for a free slot on a shared machine.
+E32.Defs: ok (80 s)
+E32.TraceNormAux: ok (25 s)
+E32.TraceNorm: ok (19 s)
+E32.Blocks: ok (33 s)
+E32.Schmidt: ok (9 s)
+E32.Main: ok (14 s)
+E32.DefsMore: ok (4 s)
+E32.MoreBasic: ok (16 s)
+E32.MoreSplit: ok (42 s)
+E32.MoreConstant: ok (70 s)
+E32.MoreExponent: ok (30 s)
+E32.MoreUnitary: ok (8 s)
+E32.MoreTight: ok (54 s)
+E32.MorePurify: ok (11 s)
+E32.MoreEquality: ok (62 s)
+E32.MoreMixed: ok (8 s)
+E32.MoreTangle: ok (14 s)
+E32.MoreRowSharp: ok (12 s)
+E32.MoreArea: ok (12 s)
+E32.MoreLemma1: ok (13 s)
+E32.MoreWitness: ok (13 s)
+E32.MoreSchmidt: ok (14 s)
+E32.MainMore: ok (7 s)
+Challenge.lean:500:8: warning: declaration uses `sorry`
+Challenge.lean:511:8: warning: declaration uses `sorry`
+Challenge.lean:516:8: warning: declaration uses `sorry`
+Challenge.lean:520:8: warning: declaration uses `sorry`
+Challenge.lean:524:8: warning: declaration uses `sorry`
+Challenge.lean:528:8: warning: declaration uses `sorry`
+Challenge.lean:532:8: warning: declaration uses `sorry`
+Challenge.lean:536:8: warning: declaration uses `sorry`
+Challenge.lean:540:8: warning: declaration uses `sorry`
+Challenge.lean:544:8: warning: declaration uses `sorry`
+Challenge.lean:548:8: warning: declaration uses `sorry`
+Challenge.lean:552:8: warning: declaration uses `sorry`
+Challenge.lean:556:8: warning: declaration uses `sorry`
+Challenge.lean:560:8: warning: declaration uses `sorry`
+Challenge.lean:564:8: warning: declaration uses `sorry`
+Challenge.lean:568:8: warning: declaration uses `sorry`
+Challenge.lean:572:8: warning: declaration uses `sorry`
+Challenge.lean:577:8: warning: declaration uses `sorry`
+Challenge.lean:582:8: warning: declaration uses `sorry`
+Challenge.lean:586:8: warning: declaration uses `sorry`
+Challenge: ok (60 s)
+Solution: ok (5 s)

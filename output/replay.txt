@@ -1,36 +1,92 @@
-# Fresh strict build and kernel replay of this repository's Lean files with Lean 4.37.1 and Mathlib
-# v4.37.1 (commit 58f6e1ab), on 2026-12-24 between 16:18 and 16:20 Pacific time (2026-12-25 00:18
-# to 00:20 UTC). A local script copied the eight .lean files into a new empty directory (their
-# SHA-256 hashes equal those of the files in lean/), scanned them for forbidden constructs (sorry
-# outside Challenge.lean, admit, native_decide, axiom, unsafe, extern, implemented_by, macros and
-# similar; none was found), compiled every module in dependency order with -j1
-# -DautoImplicit=false -DwarningAsError=true (Challenge.lean without warningAsError, and allowed to
-# warn only about its deliberate sorry, which was its only warning), printed the axioms of the
-# compared theorem through Solution, and replayed every module in Lean's kernel with leanchecker
-# 4.37.1. The lean and leanchecker binaries ran through local wrapper scripts; lake was not used,
-# and neither was lake comparator, which Palomar's verification runs. The times are wall-clock
-# seconds; modules ran up to three at a time. The report follows, without its line naming the
-# local working directory. An earlier run of the same script, on the files before some of their
-# comments and docstrings were reworded, also passed the same day.
+# Clean-room check of this repository's Lean sources (version 2) with Lean 4.37.1 against Mathlib
+# v4.37.1 (commit 58f6e1ab), on 25 December 2026 from 08:40 to 08:49 Pacific time (16:40 to 16:49
+# UTC), run after the last change to the .lean files. It used the campaign's clean-room script,
+# not lean/build.sh. The script copied the 25 .lean files of lean/ to a new directory (their
+# contents equal those of the files in lean/) and then
+#   1. searched them for forbidden words (sorry, admit, native_decide, axiom, opaque,
+#      implemented_by, extern, unsafe, macro, elab and others), ignoring the lines of
+#      Challenge.lean that contain `sorry`: nothing was found;
+#   2. compiled every module, after the modules it imports, by plain
+#      `lean -j1 -DautoImplicit=false -DwarningAsError=true`; Challenge.lean was compiled without
+#      -DwarningAsError and had to print no warning other than its 20 `sorry`s;
+#   3. printed the axioms of the 20 compared theorems from a file that imports Solution;
+#   4. replayed every module in Lean's kernel with leanchecker 4.37.1.
+# The lean and leanchecker binaries ran through local wrapper scripts; lake was not used, and
+# neither was lake comparator, which Palomar's verification runs. The script's report follows,
+# without its line naming the build directory. Times are wall-clock seconds, including waits for a
+# free slot on a shared machine; modules ran up to three at a time.
 == forbidden constructs (Challenge.lean is expected to contain sorry)
-== strict build of 8 modules, 1693 lines
-ok   E32/Defs (6 s)
-ok   Challenge (6 s)
-ok   E32/TraceNormAux (7 s)
-ok   E32/Blocks (13 s)
-ok   E32/TraceNorm (11 s)
+== strict build of 25 modules, 6386 lines
+ok   Challenge (60 s)
+ok   E32/Defs (80 s)
+ok   E32/DefsMore (4 s)
+ok   E32/MoreUnitary (8 s)
+ok   E32/TraceNormAux (25 s)
+ok   E32/Blocks (33 s)
+ok   E32/TraceNorm (19 s)
 ok   E32/Schmidt (9 s)
-ok   E32/Main (12 s)
-ok   Solution (4 s)
+ok   E32/Main (14 s)
+ok   E32/MoreBasic (16 s)
+ok   E32/MoreTight (54 s)
+ok   E32/MoreMixed (8 s)
+ok   E32/MoreLemma1 (13 s)
+ok   E32/MoreWitness (13 s)
+ok   E32/MorePurify (11 s)
+ok   E32/MoreSplit (42 s)
+ok   E32/MoreExponent (30 s)
+ok   E32/MoreRowSharp (12 s)
+ok   E32/MoreArea (12 s)
+ok   E32/MoreEquality (62 s)
+ok   E32/MoreConstant (70 s)
+ok   E32/MoreTangle (14 s)
+ok   E32/MoreSchmidt (14 s)
+ok   E32/MainMore (7 s)
+ok   Solution (5 s)
 == axioms (through Solution)
 'E32.negativityMonogamy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.constantEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.maxEntangledEquality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.constantSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.exponentFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.exponentSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.exponentAboveTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.linearRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.equalityCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.mixedMonogamy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.residualTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.threeTangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.areaLawResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.rowDominanceSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.rowDominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.rowMatrixCopositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.sharpenedCopositivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.witnessForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.schmidtWitnessIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.MainMore.strictMonogamy' depends on axioms: [propext, Classical.choice, Quot.sound]
 == kernel replay (leanchecker 4.37.1)
-replayed E32.Main (13 s)
-replayed E32.Blocks (13 s)
-replayed E32.Defs (16 s)
-replayed E32.Schmidt (15 s)
-replayed E32.TraceNormAux (17 s)
-replayed E32.TraceNorm (18 s)
-replayed Challenge (13 s)
+replayed E32.Blocks (12 s)
+replayed E32.DefsMore (25 s)
+replayed E32.Defs (25 s)
+replayed E32.MainMore (12 s)
+replayed E32.Main (36 s)
+replayed E32.MoreBasic (20 s)
+replayed E32.MoreConstant (11 s)
+replayed E32.MoreEquality (12 s)
+replayed E32.MoreExponent (15 s)
+replayed E32.MoreLemma1 (11 s)
+replayed E32.MoreArea (60 s)
+replayed E32.MorePurify (12 s)
+replayed E32.MoreRowSharp (14 s)
+replayed E32.MoreSchmidt (16 s)
+replayed E32.MoreTangle (14 s)
+replayed E32.MoreTight (13 s)
+replayed E32.MoreUnitary (19 s)
+replayed E32.MoreMixed (93 s)
+replayed E32.MoreWitness (13 s)
+replayed E32.TraceNormAux (13 s)
+replayed E32.Schmidt (16 s)
+replayed E32.MoreSplit (92 s)
+replayed E32.TraceNorm (12 s)
+replayed Challenge (15 s)
 replayed Solution (12 s)
 PASS

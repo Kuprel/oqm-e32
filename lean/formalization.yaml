@@ -4,7 +4,7 @@ version: "v0.4"
 project:
   name: >-
     The squared negativity is monogamous on pure states of three parties (He-Vidal conjecture,
-    Theorem 1 of Lyu)
+    Theorem 1 of Lyu), with the other claims of Lyu's paper
   description: >-
     For every pure state ψ of three parties A, B, C of arbitrary finite dimensions, the
     negativities N(ρ) = (‖ρ^{T_A}‖₁ − 1)/2 of the reduced states ρ_AB and ρ_AC and of |ψ⟩⟨ψ|
@@ -22,10 +22,16 @@ project:
     attained by effects 0 ≤ P, Q ≤ 1, and block bounds for effects give a row-dominance
     (copositivity) inequality showing p N(A|B) + q N(A|C) ≤ N(A|BC) whenever p, q ≥ 0 and
     p² + q² ≤ 1. The trace norm, its duality with contractions and the variational formula for
-    the negative part of a Hermitian matrix are developed from Mathlib's spectral theorem. Only
-    the inequality is formalized: Lyu's characterization of the equality cases, the sharpness of
-    the constant and of the exponent, the corollaries on the three-tangle and the extension to
-    mixed states are not.
+    the negative part of a Hermitian matrix are developed from Mathlib's spectral theorem.
+    Version 2 adds the paper's other claims, each proved: the sharpness of the constant and of the
+    exponent 2 (with the family ψ_a and the best linear relation N(A|B) + N(A|C) ≤ √2 N(A|BC)),
+    the characterization of the equality cases and the strictness of the inequality when both
+    shares are positive, the extension to mixed states with the convex-roof extended negativity,
+    the corollaries on the residual tangle and on the negativity three-tangle of Ou and Fan, the
+    residual in area-law states, Lemma 1 (row dominance) with its sharpness example, the
+    copositivity of the paper's matrix M and its sharpened form, the witness form Eq. (2) and the
+    quadratic form Eq. (3). The question for more than three parties, which the paper leaves open,
+    is not addressed.
   authors:
     - "Brett Kuprel"
   license: "Apache-2.0"
@@ -51,13 +57,14 @@ sources:
     type: "paper"
     location: >-
       https://arxiv.org/abs/2611.40361v2 (version 2 of 4 December 2026; version 1 of 30 November
-      2026), Theorem 1
+      2026): Theorem 1 (version 1 of this package); Lemma 1, Eqs. (2) to (4), and the paragraphs
+      after Theorem 1 and after Lemma 1, "Equality" and "Conclusion" (version 2)
     relationship: "formalizes"
     author_endorsement: "not-contacted"
     note: >-
-      The compared theorem is Theorem 1 of the paper, the inequality for every pure state of three
-      parties of any finite dimensions, unchanged. The relationship is formalizes, not adapts or
-      independently-proves, because the result is the paper's theorem and the Lean proof follows
+      The first compared theorem is Theorem 1 of the paper, the inequality for every pure state of
+      three parties of any finite dimensions, unchanged. The relationship is formalizes, not adapts
+      or independently-proves, because the result is the paper's theorem and the Lean proof follows
       its argument: the witness form with effects, the block bounds from P − P² ≥ 0, the bound for
       one column, the sum over a row, and copositivity. It differs in details. (1) A unitary on A
       that makes the rows of ψ orthogonal replaces the Schmidt decomposition, and rows of norm zero
@@ -69,12 +76,15 @@ sources:
       matrix M. The bound of Lemma 1(b) and the Cauchy-Schwarz inequality are used in row i and in
       row j together (pair_bound). This bounds each off-diagonal term below by −(β_ij + β_ji)/2,
       where β_ij is the paper's b_j for row i multiplied by s_i². The sum of these bounds is
-      controlled by the diagonal terms, as in Lemma 1(c). Lemma 1 itself, for every set S of
-      indices, is not stated and M is never defined; but core_inequality holds for every family of
-      rows F_i with norms s_i, and taking F_i = t_i w_i with the paper's unit vectors w_i and any
-      t_i ≥ 0 gives tᵀ M t ≥ 0, so it contains the copositivity of M. The characterization of the
-      equality cases (new in version 2), the sharpness examples, the corollaries and the
-      mixed-state extension are not formalized. The paper's acknowledgements say that its theorem
+      controlled by the diagonal terms, as in Lemma 1(c). Version 2 of the package then defines M
+      (rowMatrix) and proves Lemma 1 for every set S of indices (E32.MainMore.rowDominance), the
+      copositivity of M and its sharpened form, Eq. (2) and Eq. (3) (with M built in the
+      complex-conjugate Schmidt basis, because the package transposes in the computational basis),
+      the sharpness examples, the characterization of the equality cases (new in version 2 of the
+      paper) and the strictness of Eq. (1), the mixed-state extension, the corollaries on the
+      residual tangle and the three-tangle, and the area-law example; the agent that proved these
+      statements wrote them, and a separate agent reviewed them (see review). The paper's
+      acknowledgements say that its theorem
       and proof were developed in collaboration with Claude Opus 5.5 (Anthropic) and Gemini
       (Google). The preprint contains no Lean code.
   - title: "Disentangling theorem and monogamy for entanglement negativity"
@@ -92,8 +102,9 @@ sources:
       no violation in numerical searches over random pure states of m ⊗ m ⊗ m systems for
       m = 2, 3, 4, and conjectured the inequality for pure states of arbitrary three-party systems.
       They also tested numerically, for four qubits, a generalization to more parties, which Lyu
-      leaves open and which is not addressed here. Their disentangling theorem is neither
-      formalized nor used here.
+      leaves open and which is not addressed here. Lyu cites their disentangling theorem for the
+      equality case in which one share vanishes; version 2 proves that case directly, as part of
+      E32.MainMore.equalityCases, without using their paper.
   - title: "Constraint on teleportation over multipartite pure states"
     authors:
       - "Jeong San Kim"
@@ -106,7 +117,9 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       According to Lyu's paper, the same inequality, with the negativities normalized by d − 1,
-      appeared earlier in this paper for qudits. This paper was not read for this formalization.
+      appeared earlier in this paper for qudits. Lyu also quotes from it the negativities of the
+      antisymmetric state, which are not stated here. This paper was not read for this
+      formalization.
   - title: "Monogamy inequality in terms of negativity for three-qubit states"
     authors:
       - "Yong-Cheng Ou"
@@ -118,9 +131,11 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Proves the inequality for three qubits, as Lyu's paper reports (the catalogue entry records
-      that the three-qubit case had been proved, without naming its authors). The formalization
-      covers all finite dimensions and does not use this result. This paper was not read for this
-      formalization.
+      that the three-qubit case had been proved, without naming its authors). The proof of Theorem
+      1 covers all finite dimensions and does not use this result. Version 2 proves Lyu's corollary
+      that their negativity three-tangle π = (π_A + π_B + π_C)/3 is nonnegative in all dimensions
+      and vanishes exactly on the states that are products across one of the cuts A|BC, B|AC, C|AB
+      (E32.MainMore.threeTangle). This paper was not read for this formalization.
   - title: "Computable measure of entanglement"
     authors:
       - "Guifré Vidal"
@@ -170,6 +185,35 @@ sources:
     note: >-
       Cited by Lyu for the case 2 ⊗ 2 ⊗ 3; not used here. This paper was not read for this
       formalization.
+  - title: "Polynomial Monogamy Relations for Entanglement Negativity"
+    authors:
+      - "Grant W. Allen"
+      - "David A. Meyer"
+    id: "arXiv:1502.04807"
+    type: "paper"
+    location: "Phys. Rev. Lett. 118, 080402 (2017), doi:10.1103/PhysRevLett.118.080402"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited by Lyu for the three-qubit states ψ_a = d|000⟩ + a(|101⟩ + |110⟩), whose ratio
+      N(A|B)/N(A|BC) tends to 1/√2 as a → 0; version 2 proves this and its consequences
+      (E32.MainMore.exponentFamily, exponentSharp and linearRelation) without using the paper. This
+      paper was not read for this formalization.
+  - title: "Convex-roof extended negativity as an entanglement measure for bipartite quantum systems"
+    authors:
+      - "Soojoon Lee"
+      - "Dong Pyo Chi"
+      - "Sung Dahm Oh"
+      - "Jaewan Kim"
+    id: "arXiv:quant-ph/0310027"
+    type: "paper"
+    location: "Phys. Rev. A 68, 062304 (2003), doi:10.1103/PhysRevA.68.062304"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited by Lyu for the convex-roof extended negativity, which version 2 defines as crenABC, the
+      infimum of Σ_k p_k N_A(ψ_k) over the finite decompositions of ρ into pure states, in the
+      statement of E32.MainMore.mixedMonogamy. This paper was not read for this formalization.
   - title: "E32: Monogamy of the squared negativity for three parties"
     id: "https://openquantumproblems.com/p/E32"
     type: "web discussion"
@@ -182,11 +226,11 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       The Open Quantum Problems catalogue entry, which states the question in this form and lists
-      Lyu's paper as a claimed solution (status: claimed solved). When this formalization was made,
-      its Lean field read "Not formalized". The statement in Challenge.lean was written from this
-      entry and checked against the paper. On 24 December 2026 neither the Palomar registry nor
-      google-deepmind/formal-conjectures had an entry on the monogamy of the negativity; no wider
-      search for earlier formalizations was made.
+      Lyu's paper as a claimed solution (status: claimed solved). When version 1 of this
+      formalization was made, it listed no Lean formalization. The statement in Challenge.lean was
+      written from this entry and checked against the paper. On 24 December 2026 neither the Palomar
+      registry nor google-deepmind/formal-conjectures had an entry on the monogamy of the
+      negativity; no wider search for earlier formalizations was made.
 
 related_formalizations:
   - id: "https://github.com/Kuprel/quantum/blob/308d3b7d97d42898c6716e79e3217bc2d33fdb50/lean/math/Purifier.lean"
@@ -206,20 +250,26 @@ related_formalizations:
 
 status:
   scope: >-
-    The compared theorem is E32.negativityMonogamy : NegativityMonogamy, stated in Challenge.lean:
-    for all natural numbers dA, dB, dC and every ψ : Fin dA × Fin dB × Fin dC → ℂ with
-    Σ_x ‖ψ x‖² = 1, negativity (reducedAB ψ)² + negativity (reducedAC ψ)² ≤
-    negativity (pureState ψ)². Here negativity ρ = (traceNorm (partialTranspose ρ) − 1)/2,
-    partialTranspose transposes the first tensor factor, traceNorm is the sum of the singular
-    values, pureState ψ is |ψ⟩⟨ψ|, and reducedAB and reducedAC are the partial traces of |ψ⟩⟨ψ|
-    over C and over B; since A × B × C is A × (B × C), negativity (pureState ψ) is taken across
-    the cut A|BC. This is Theorem 1 of Lyu (arXiv:2611.40361v2) in all finite dimensions. Also
-    proved, but not compared: for a Hermitian matrix of trace one, the negativity is the sum of
-    the absolute values of the negative eigenvalues of its partial transpose
-    (E32.negativity_eq_sum_neg_eigenvalues). Not formalized: the characterization of the equality
-    cases (new in version 2 of the paper), the sharpness of the constant and of the exponent 2,
-    the corollaries on the residual tangle and the negativity three-tangle, and the extension to
-    mixed states with the convex-roof extended negativity.
+    Twenty compared theorems, stated in Challenge.lean and listed in lean/comparator.json. Version
+    1: E32.negativityMonogamy : NegativityMonogamy, for all natural numbers dA, dB, dC and every ψ :
+    Fin dA × Fin dB × Fin dC → ℂ with Σ_x ‖ψ x‖² = 1, negativity (reducedAB ψ)² + negativity
+    (reducedAC ψ)² ≤ negativity (pureState ψ)². Here negativity ρ = (traceNorm (partialTranspose ρ)
+    − 1)/2, partialTranspose transposes the first tensor factor, traceNorm is the sum of the
+    singular values, pureState ψ is |ψ⟩⟨ψ|, and reducedAB and reducedAC are the partial traces of
+    |ψ⟩⟨ψ| over C and over B; since A × B × C is A × (B × C), negativity (pureState ψ) is taken
+    across the cut A|BC. This is Theorem 1 of Lyu (arXiv:2611.40361v2) in all finite dimensions.
+    Version 2: the nineteen theorems E32.MainMore.constantEquality, maxEntangledEquality,
+    constantSharp, exponentFamily, exponentSharp, exponentAboveTwo, linearRelation, equalityCases,
+    mixedMonogamy, residualTangle, threeTangle, areaLawResidual, rowDominanceSharp, rowDominance,
+    rowMatrixCopositive, sharpenedCopositivity, witnessForm, schmidtWitnessIdentity and
+    strictMonogamy. Eighteen of them state other results of the paper (its Lemma 1, Eqs. (2) to (4),
+    and the claims after Theorem 1, after Lemma 1, under "Equality" and in the "Conclusion"; listed
+    under alignment); maxEntangledEquality, the equality case for the maximally entangled state, is
+    an extra instance and not a claim of the paper. Their definitions are at the end of
+    E32/Defs.lean, in the same text and order as in Challenge.lean. Also proved, but not compared:
+    for a Hermitian matrix of trace one, the negativity is the sum of the absolute values of the
+    negative eigenvalues of its partial transpose (E32.negativity_eq_sum_neg_eigenvalues). The paper
+    leaves the monogamy for more than three parties open; it is not addressed here.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -227,10 +277,11 @@ status:
     - "Classical.choice"
     - "Quot.sound"
   gaps: >-
-    None for the compared statement. The claims of the paper listed under scope as not formalized
-    remain unformalized, and so does the standard fact that the inequality does not change if the
-    negativity is rescaled or the other party is transposed. No human expert has reviewed the
-    statement, the proofs or this metadata.
+    None for the compared statements. Not stated in Lean: the question for more than three
+    parties, which the paper leaves open; the negativities of the antisymmetric state, which the
+    paper quotes from Kim, Joo and Lee; and the standard fact that the inequality does not change
+    if the negativity is rescaled or the other party is transposed. No human expert has reviewed
+    the statements, the proofs or this metadata.
 
 automation:
   methods:
@@ -241,10 +292,10 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         Anthropic's Claude, running as Claude Code agents directed by Brett Kuprel on 24 December
-        2026, wrote every Lean file, script and document in this repository; LICENSE is the
-        standard Apache-2.0 text of the Palomar template, and lean/lake-manifest.json is the
+        2026, wrote every Lean file, script and document of version 1 of this repository; LICENSE
+        is the standard Apache-2.0 text of the Palomar template, and lean/lake-manifest.json is the
         template's manifest with the package name changed. claude-opus-5-6 wrote the Lean statement
-        (E32/Defs.lean), the statements of the trace-norm library and a proof plan from Lyu's
+        of version 1 (E32/Defs.lean before the heading of version 2), the statements of the trace-norm library and a proof plan from Lyu's
         paper, reviewed the statement in a separate agent, and wrote Blocks.lean (the row-dominance
         argument) and a draft of the trace-norm proofs. claude-opus-5-5 completed the trace-norm
         proofs, wrote Schmidt.lean and Main.lean, audited the result in a separate agent (clean
@@ -262,9 +313,40 @@ automation:
         a written proof plan derived from it, under fixed rules: never weaken or edit the
         statement, no sorry and no axiom beyond propext, Classical.choice and Quot.sound, and every
         file compiled with warnings as errors.
+    - method: "agent"
+      models:
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Version 2, on 25 December 2026, directed by Brett Kuprel. One agent stated the paper's
+        other claims (first in E32/DefsMore.lean) and proved them in new modules
+        (E32/MoreBasic.lean, MoreSplit.lean, MoreConstant.lean, MoreExponent.lean,
+        MoreUnitary.lean, MoreTight.lean, MorePurify.lean, MoreEquality.lean, MoreMixed.lean,
+        MoreTangle.lean, MoreRowSharp.lean, MoreArea.lean, MoreLemma1.lean, MoreWitness.lean,
+        MoreSchmidt.lean and MainMore.lean), in three rounds requested by the coordinating
+        session, without changing any definition or statement of version 1. A separate agent
+        reviewed the new statements against the paper's LaTeX source and the catalogue entry, with
+        compiled checks and numerical tests, in two rounds (eleven statements, then eight); both
+        rounds found every statement faithful. A packaging agent moved the new definitions,
+        unchanged, to the end of E32/Defs.lean, in the order of Challenge.lean, so that both files
+        give the auxiliary proofs inside them the same names; compared the fully elaborated
+        definitions in both environments; added the theorems to Challenge.lean, Solution.lean and
+        comparator.json; corrected the docstrings, the README and this metadata where the new
+        results had made them false; extended lean/build.sh; and ran a clean-room build with a
+        leanchecker replay of every module (output/). Lean was run only through wrapper scripts
+        around plain lean and leanchecker.
+      cost:
+        wall_time: "a few hours on 25 December 2026"
+        spend_usd: "not tracked"
+        hardware: "a local Linux machine for the Lean builds; the models ran on Anthropic's servers"
+      prompting_notes: >-
+        The agents worked from the LaTeX source of Lyu's paper, the catalogue entry and the package
+        of version 1, under the rules of version 1: never weaken or edit a fixed statement, no
+        sorry and no axiom beyond propext, Classical.choice and Quot.sound, no native_decide, and
+        every file compiled with warnings as errors.
   spend_usd: "not tracked"
   notes: >-
-    AI assistance was material: Claude wrote the statement, the proofs and the documents. Brett
+    AI assistance was material: Claude wrote the statements, the proofs and the documents. Brett
     Kuprel directed the work and is the human author and maintainer. The
     mathematics is credited to Lyu and the question to He and Vidal.
 
@@ -279,20 +361,42 @@ fidelity:
     the sum of the absolute values of the negative eigenvalues of the partial transpose
     (E32.negativity_eq_sum_neg_eigenvalues) and is nonnegative (E32.negativity_nonneg). (3) The
     transpose is always taken on A and the factor 1/2 is kept, as in the paper. The proof differs
-    from the paper's in the details listed in the note of the first source.
+    from the paper's in the details listed in the note of the first source. Version 2, as its
+    review found: (4) ConstantEquality holds for every unit vector Φ, entangled or not, and adds
+    N(A|BC) > 0 for entangled Φ; MaxEntangledEquality is an extra instance, not a claim of the
+    paper. (5) ExponentFamily states N(A|B) = N(A|C) for 0 < a < 1/√2 and the limit as a → 0⁺;
+    the omitted values of a are trivial or follow by symmetry. ExponentSharp uses real powers, and
+    for α ≤ 0 it rests on Mathlib's conventions for 0^α, a degenerate range in the paper too. (6)
+    SplitsB and SplitsC express H_B ⊇ H_B₁ ⊗ H_B₂ by a unitary on B composed with an injective map
+    of basis vectors, which is equivalent to an isometry; trivial factors are allowed, as the
+    equality cases need. (7) crenABC is an infimum over finite decompositions; the paper writes a
+    minimum, and since crenABC is at most every decomposition's sum, MixedMonogamy implies the
+    paper's inequality in either reading. (8) π_B and π_C are the residuals of B and C
+    (residualA of the reordered states focusB and focusC); the factor 1/2 in N rescales π, which
+    changes neither its sign nor its zero set. (9) RowDominanceSharp requires x, y ≥ 0, which makes
+    the paper's (p, q) = (y, x) admissible for Lemma 1. (10) RowDominance and RowMatrixCopositive
+    do not need ψ to be normalized, SharpenedCopositivity holds for every t ≥ 0 and not only for
+    the Schmidt coefficients, and SchmidtWitnessIdentity holds for all P, Q, p, q. (11)
+    SchmidtWitnessIdentity builds M from the blocks in the complex-conjugate basis ū_i: the paper
+    takes the partial transpose in the Schmidt basis of A, the package in the computational basis,
+    and the two forms agree when the u_i are real and are equivalent over all P and Q in general.
+    (12) Since Theorem 1 is proved, the left side of the equivalence WitnessForm always holds, so
+    as a proposition it adds only its right side: N_A + Re Tr Wψ^{T_A} ≥ 0 for every admissible
+    witness W.
 
 review:
   status: "agent-reviewed"
   reviewers:
     - "Claude (claude-opus-5-6), a statement-review agent"
     - "Claude (claude-opus-5-5), an audit agent"
+    - "Claude (claude-opus-5-5), a statement-review agent for the version-2 statements, two rounds"
   notes: >-
-    Both reviewers are agents of the AI system that wrote the code, run separately from the agents
-    that wrote the proofs; no human expert has reviewed the statement or the proofs. By Lyu's
-    account his proof was found with Claude Opus 5.5 and Gemini, so the Claude agents that reviewed
-    the statement here are not independent of a system that helped produce the argument; the
-    kernel check of the proof does not depend on them, the reading of the statement does. Before the
-    proofs were written, the statement-review agent compared the statement with the catalogue
+    All three reviewers are agents of the AI system that wrote the code, run separately from the
+    agents that wrote the proofs; no human expert has reviewed the statements or the proofs. By
+    Lyu's account his proof was found with Claude Opus 5.5 and Gemini, so the Claude agents that
+    reviewed the statements here are not independent of a system that helped produce the argument;
+    the kernel check of the proofs does not depend on them, the reading of the statements does.
+    Before the proofs were written, the statement-review agent compared the statement with the catalogue
     entry and the paper: it checked the index conventions by rfl in Lean, proved in a scratch file
     that traceNorm agrees with the trace of the square root of Mᴴ M given by the continuous
     functional calculus, proved that the Bell pair on AB times |0⟩ on C is normalized and has
@@ -307,10 +411,20 @@ review:
     hashes in the Challenge and Solution environments. A clean-room check of the Lean 4.37.1
     version then copied the eight .lean files into an empty directory, compiled them with warnings
     as errors, printed the axioms of E32.negativityMonogamy and replayed all eight modules with
-    leanchecker 4.37.1; everything passed (output/replay.txt). lake comparator has not been run
-    locally; Palomar's verification runs it. These checks are in scratch files outside the
-    repository, except the axiom report in output/axioms.txt and the replay report in
-    output/replay.txt.
+    leanchecker 4.37.1; everything passed (its report was replaced in output/ by that of version
+    2). For version 2, a separate statement-review agent compared the nineteen new statements and
+    the definitions they use with the paper's LaTeX source and the catalogue entry, in two rounds.
+    It checked conventions by rfl in Lean (the order of the parties in ψ_a, focusB and focusC),
+    checked that the theorems have exactly the stated types and depend only on propext,
+    Classical.choice and Quot.sound, compiled the paper's step from Eq. (3) and copositivity to the
+    right side of Eq. (2) from the Lean statements, and tested Eq. (3) numerically under both
+    conventions for the partial transpose, which shows that M must be built in the
+    complex-conjugate basis under the package's convention. It found every statement faithful,
+    with the differences listed under fidelity. A clean-room check of version 2 then compiled all
+    .lean files with warnings as errors, printed the axioms of the twenty compared theorems and
+    replayed every module with leanchecker 4.37.1; everything passed (output/replay.txt).
+    lake comparator has not been run locally; Palomar's verification runs it. These checks are in
+    scratch files outside the repository, except the reports in output/.
 
 alignment:
   namespace: "E32"
@@ -333,6 +447,161 @@ alignment:
       note: >-
         Proved for every Hermitian matrix of trace one. A check of the definition of negativity,
         not compared by Comparator.
+    - source: >-
+        Lyu, after Theorem 1: "The state ψ = Φ_AB ⊗ |0⟩_C, with Φ_AB entangled, has N_AC = 0 and
+        N_AB = N_A"
+      lean: "E32.MainMore.constantEquality"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        For every unit vector Φ on A × B and every d_C ≥ 1; it adds N(A|BC) > 0 when Φ is not a
+        product, and the resulting equality in Theorem 1.
+    - source: >-
+        An extra instance of the previous statement, not a claim of the paper: the maximally
+        entangled state Φ_d ⊗ |0⟩_C
+      lean: "E32.MainMore.maxEntangledEquality"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        For every d ≥ 1: a unit vector with N(A|C) = 0 and N(A|B) = N(A|BC) = (d − 1)/2.
+    - source: >-
+        Lyu, after Theorem 1: "Theorem 1 is sharp in [...] its constant"
+      lean: "E32.MainMore.constantSharp"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        For every c < 1 some pure state has c N(A|BC)² < N(A|B)² + N(A|C)².
+    - source: >-
+        Lyu, after Theorem 1: "The three-qubit states ψ_a = d|000⟩ + a(|101⟩ + |110⟩) have
+        N_AB = N_AC and N_AB/N_A → 1/√2 as a → 0"
+      lean: "E32.MainMore.exponentFamily"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        With d = √(1 − 2a²); the equality is stated for 0 < a < 1/√2 and the limit as a → 0⁺.
+    - source: >-
+        Lyu, after Theorem 1: "Hence N_AB^α + N_AC^α ≤ N_A^α fails for every α < 2"
+      lean: "E32.MainMore.exponentSharp"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        For every real α < 2 some three-qubit pure state violates it (real powers).
+    - source: >-
+        Lyu, after Theorem 1: "for α ≥ 2 it follows from Eq. (1), since N_AB, N_AC ≤ N_A"
+      lean: "E32.MainMore.exponentAboveTwo"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        For every real α ≥ 2 and every pure state of three parties.
+    - source: >-
+        Lyu, after Theorem 1: "the best linear relation is N_AB + N_AC ≤ √2 N_A, by Eq. (1) and the
+        Cauchy-Schwarz inequality, with the constant attained in the same limit"
+      lean: "E32.MainMore.linearRelation"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        The inequality for every pure state, and the limit √2 of (N_AB + N_AC)/N_A along ψ_a as
+        a → 0⁺.
+    - source: >-
+        Lyu, "Equality" (new in version 2 of the paper): equality in Eq. (1) holds exactly when
+        H_B ⊇ H_B₁ ⊗ H_B₂ and ψ = Ψ_AB₁ ⊗ Ψ_B₂C, or the same with B and C exchanged
+      lean: "E32.MainMore.equalityCases"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        SplitsB and SplitsC: up to a local unitary on B (on C), ψ = (1 ⊗ J ⊗ 1)(Ψ₁ ⊗ Ψ₂) for an
+        isometry J given by an injective map of basis vectors. The case of one vanishing share,
+        for which the paper cites He and Vidal, is proved directly.
+    - source: >-
+        Lyu, "Conclusion", Eq. (4): N_AB² + N_AC² ≤ N^cr_A|BC(ρ)² for every state ρ of ABC
+      lean: "E32.MainMore.mixedMonogamy"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        N_AB and N_AC are the negativities of Tr_C ρ and Tr_B ρ; crenABC is the infimum of
+        Σ_k p_k N_A(ψ_k) over finite decompositions of ρ into pure states.
+    - source: >-
+        Lyu, "Conclusion": the residual π_A = N_A² − N_AB² − N_AC² is nonnegative in all dimensions
+        and vanishes exactly in the equality cases
+      lean: "E32.MainMore.residualTangle"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        From Theorem 1 and equalityCases.
+    - source: >-
+        Lyu, "Conclusion": the three-tangle π = (π_A + π_B + π_C)/3 of Ou and Fan is nonnegative
+        and vanishes exactly when ψ is a product across one of the cuts A|BC, B|AC, C|AB
+      lean: "E32.MainMore.threeTangle"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        π_B and π_C are the residuals of B and C (focusB, focusC).
+    - source: >-
+        Lyu, "Conclusion": if A shares n Bell pairs with each of B and C, π_A/N_A² → 1 as n grows
+      lean: "E32.MainMore.areaLawResidual"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        The state bellPairs n is a unit vector for every n; the proof computes
+        π_A/N_A² = 1 − 2/(2ⁿ + 1)².
+    - source: >-
+        Lyu, after Lemma 1: "Lemma 1 is sharp: equality holds for a nonempty S", with the example
+        ψ = (|000⟩ + x|101⟩ + y|110⟩)/√2 and the singlet projectors
+      lean: "E32.MainMore.rowDominanceSharp"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        For x, y ≥ 0 with x² + y² = 1 (so that (p, q) = (y, x) is admissible); it records the
+        hypotheses of Lemma 1 and the values M_00 = M_01 = 0.
+    - source: >-
+        Lyu, Lemma 1 (row dominance): M_ii + Σ_{j∈S} M_ij ≥ 0 for every row i and every set S of
+        indices other than i
+      lean: "E32.MainMore.rowDominance"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        In the paper's setting (Schmidt form, 0 ≤ P, Q ≤ I, p, q ≥ 0, p² + q² ≤ 1), with M given by
+        rowMatrix; the normalization of ψ is not needed.
+    - source: >-
+        Lyu, "Witness form" and the proof of Theorem 1: M is real symmetric with M_ii ≥ 0, and
+        "M is copositive"
+      lean: "E32.MainMore.rowMatrixCopositive"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        In the setting of Lemma 1: M_ij = M_ji, M_ii ≥ 0, and tᵀ M t ≥ 0 for every t ≥ 0.
+    - source: >-
+        Lyu, "Equality": the sharpened bound sᵀ M s ≥ (1 − κ) Σ_i s_i² M_ii, κ = max(p, q)
+      lean: "E32.MainMore.sharpenedCopositivity"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        Stated for every t ≥ 0 in place of s and every admissible (p, q).
+    - source: >-
+        Lyu, "Witness form", Eq. (2): Eq. (1) holds if and only if N_A + Tr Wψ^{T_A} ≥ 0 for every
+        witness W = p P ⊗ I_C + q Q ⊗ I_B
+      lean: "E32.MainMore.witnessForm"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        The reduction, for each pure state. Since Theorem 1 is proved, its left side always holds,
+        so as a proposition it adds only its right side.
+    - source: >-
+        Lyu, "Witness form", Eq. (3): sᵀ M s = N_A + Tr Wψ^{T_A} for ψ in Schmidt form
+      lean: "E32.MainMore.schmidtWitnessIdentity"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        For a normalized ψ and all P, Q, p, q, with M built from the blocks in the complex-conjugate
+        basis ū_i, because the package transposes in the computational basis and the paper in the
+        Schmidt basis; for real u_i this is Eq. (3) word for word.
+    - source: >-
+        Lyu, "Equality": Eq. (1) is strict when N_AB, N_AC > 0
+      lean: "E32.MainMore.strictMonogamy"
+      module: "E32.MainMore"
+      status: "proved"
+      note: >-
+        For every pure state of three parties.
 
 acknowledgements: >-
   Lean 4 and Mathlib. The repository layout follows the Palomar template
