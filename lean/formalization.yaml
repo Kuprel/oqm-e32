@@ -127,7 +127,7 @@ sources:
     id: "arXiv:quant-ph/0702127"
     type: "paper"
     location: "Phys. Rev. A 75, 062308 (2007), doi:10.1103/PhysRevA.75.062308"
-    relationship: "background"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
       Proves the inequality for three qubits, as Lyu's paper reports (the catalogue entry records
@@ -135,7 +135,10 @@ sources:
       1 covers all finite dimensions and does not use this result. Version 2 proves Lyu's corollary
       that their negativity three-tangle π = (π_A + π_B + π_C)/3 is nonnegative in all dimensions
       and vanishes exactly on the states that are products across one of the cuts A|BC, B|AC, C|AB
-      (E32.MainMore.threeTangle). This paper was not read for this formalization.
+      (E32.MainMore.threeTangle). Recorded as independently-proves: Theorem 1 contains the
+      three-qubit inequality as a special case, and threeTangle contains the nonnegativity of π
+      for three qubits; both are proved along Lyu's route, not this paper's. This paper was not
+      read for this formalization.
   - title: "Computable measure of entanglement"
     authors:
       - "Guifré Vidal"
@@ -192,13 +195,13 @@ sources:
     id: "arXiv:1502.04807"
     type: "paper"
     location: "Phys. Rev. Lett. 118, 080402 (2017), doi:10.1103/PhysRevLett.118.080402"
-    relationship: "background"
+    relationship: "independently-proves"
     author_endorsement: "not-contacted"
     note: >-
       Cited by Lyu for the three-qubit states ψ_a = d|000⟩ + a(|101⟩ + |110⟩), whose ratio
       N(A|B)/N(A|BC) tends to 1/√2 as a → 0; version 2 proves this and its consequences
-      (E32.MainMore.exponentFamily, exponentSharp and linearRelation) without using the paper. This
-      paper was not read for this formalization.
+      (E32.MainMore.exponentFamily, exponentSharp and linearRelation) without using the paper,
+      hence independently-proves. This paper was not read for this formalization.
   - title: "Convex-roof extended negativity as an entanglement measure for bipartite quantum systems"
     authors:
       - "Soojoon Lee"
